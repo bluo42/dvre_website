@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import Link from 'next/link';
 import Cover from '@/components/Cover';
 
 type Slide = { slug: string; name: string; src: string };
@@ -36,7 +35,6 @@ export default function HeroCarousel({ slides, children }: { slides: Slide[]; ch
     return () => window.clearTimeout(t);
   }, [cur, prev, n]);
 
-  const slide = slides[cur];
   return (
     <section className="hero" aria-roledescription="carousel" aria-label="Completed projects">
       <div className="hero-slides">
@@ -53,9 +51,6 @@ export default function HeroCarousel({ slides, children }: { slides: Slide[]; ch
       <div className="hero-shade" />
       <div className="hero-copy">{children}</div>
       <div className="hero-foot">
-        <Link href={`/projects/${slide.slug}`} className="hero-cap" aria-live="polite">
-          <b>{slide.name}</b> · Completed
-        </Link>
         <div className="hero-dots">
           {slides.map((s, k) => (
             <button

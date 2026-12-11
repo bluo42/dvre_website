@@ -22,7 +22,7 @@ export const site = {
   // Image shown when a link to the site is shared (Slack, iMessage, LinkedIn…).
   shareImage: img('/images/b83d6a97-021A5986_edited.jpg'),
   about:
-    'DVRE Partners is a full-cycle real estate investment and development firm pursuing value-add opportunities across residential and retail real estate in the San Gabriel Valley.',
+    'DVRE Partners is a full-cycle real estate investment and development firm pursuing value-add opportunities in residential real estate across the San Gabriel Valley.',
 };
 
 // The News section is built but hidden for now. Set to true to put /news and
@@ -303,13 +303,11 @@ export const team = [
   },
 ];
 
-// About page "Who we are" and "Our philosophy". Written to cover both
-// residential and retail.
+// About page "Who we are" and "Our philosophy".
 export const whoWeAre = {
   title: 'We find value others overlook.',
   text: [
     'DVRE Partners is a full-cycle real estate investment and development company. Since 2021 we have grown to more than $20M of real estate across 50+ units in the West San Gabriel Valley, with over 30 ground-up homes developed or in our pipeline.',
-    'Having built our track record in residential value-add, we are now applying the same approach to neighborhood retail across the San Gabriel Valley.',
   ],
 };
 
@@ -320,7 +318,6 @@ export const journey = [
   { year: '2023', text: 'Completed our first development' },
   { year: '2025', text: 'Delivered Fund I and started the Pasadena Fund' },
   { year: '2026', text: 'Started the Altadena Fund and completed our first Pasadena Fund project' },
-  { year: 'Next', text: 'Expanding into neighborhood retail', upcoming: true },
 ];
 
 export const fundBySlug = (slug: string) => funds.find((f) => f.slug === slug);

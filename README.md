@@ -44,7 +44,7 @@ The News section is hidden for now. To bring back `/news` and the News links, se
    (the file name becomes the URL: `/news/oakland-7-construction-loan`).
 2. Fill in the header:
    - `category`: `Acquisition`, `Financing`, `Construction` or `Completion`
-   - `fund`: `Fund I`, `Pasadena Fund`, `Altadena Fund` or `Retail`
+   - `fund`: `Fund I`, `Pasadena Fund` or `Altadena Fund`
    - `image` (optional): a full image URL, or put a photo in `public/news/` and use
      `/news/photo.jpg`. Without one, the fund's aerial is used.
 3. Write the body below the `---` line, with a blank line between paragraphs.

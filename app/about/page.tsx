@@ -37,7 +37,7 @@ export default function About() {
         <p className="label">Our journey</p>
         <ol className="journey">
           {journey.map((j) => (
-            <li key={j.year} className={j.upcoming ? 'upcoming' : ''}>
+            <li key={j.year}>
               <b>{j.year}</b><span>{j.text}</span>
             </li>
           ))}
