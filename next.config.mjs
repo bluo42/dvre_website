@@ -10,7 +10,7 @@ const nextConfig = {
       { source: '/dvre-fund-i', destination: '/funds/fund-i', permanent: true },
       { source: '/dvre-pasadena-fund', destination: '/funds/pasadena-fund', permanent: true },
       { source: '/dvre-altadena-fund', destination: '/funds/altadena-fund', permanent: true },
-      { source: '/retail', destination: '/funds/retail', permanent: true },
+      { source: '/retail', destination: '/portfolio', permanent: false },
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/updates', destination: '/news', permanent: true },
       { source: '/updates/:slug', destination: '/news/:slug', permanent: true },

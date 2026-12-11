@@ -18,8 +18,10 @@ apex redirects to `www`. DNS is managed in Squarespace Domains.
   reference them in `lib/data.ts` as `img('/images/<file>.jpg')`.
 - **Point the domain at Vercel** (see Hosting above) before cancelling the Squarespace
   site, and keep the Google Workspace email (MX/TXT) records as they are.
-- **Add the hero video.** Save your drone clip as `public/video/hero.mp4`
-  (see `public/video/README.txt`). Until then the homepage shows a still photo.
+- **Homepage carousel.** The hero cycles through completed projects. Change which
+  projects (and which of their photos) appear in `heroSlides` in `lib/data.ts`.
+- **DVRE Retail is hidden.** Its fund is still in `lib/data.ts` with `hidden: true`;
+  delete that line to put it back on the site.
 - **Old links keep working.** `next.config.mjs` redirects the old Squarespace URLs
   (e.g. `/dvre-fund-i`, `/updates/...`, `/howard3-1`) to the new pages.
 
@@ -54,7 +56,7 @@ to invest.
 ### Adding a project
 
 Add an entry to the `projects` list in `lib/data.ts` with its fund slug
-(`fund-i`, `pasadena-fund`, `altadena-fund`, `retail`). It appears on the fund page
+(`fund-i`, `pasadena-fund`, `altadena-fund`). It appears on the fund page
 and opens its own page at `/projects/<slug>` once it has more than one photo. With a
 single photo, its card shows the photo only. Add `renderings: true` when the images are
 renderings; the card and page are then labelled as such.

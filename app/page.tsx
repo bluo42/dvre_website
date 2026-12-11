@@ -1,42 +1,32 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import Link from 'next/link';
 import Cover from '@/components/Cover';
 import StatusBadge from '@/components/StatusBadge';
 import CountUp from '@/components/CountUp';
-import { funds, fundStatus, site, stats } from '@/lib/data';
-
-// Only render the video once public/video/hero.mp4 has been added; until then the photo shows.
-const hasVideo = fs.existsSync(path.join(process.cwd(), 'public', 'video', 'hero.mp4'));
+import HeroCarousel from '@/components/HeroCarousel';
+import { funds, fundStatus, heroSlides, site, stats } from '@/lib/data';
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <Cover src={site.hero.poster} sizes="100vw" priority />
-        {hasVideo && (
-          <video className="hero-media" autoPlay muted loop playsInline poster={site.hero.poster} aria-hidden="true">
-            <source src={site.hero.video} type="video/mp4" />
-          </video>
-        )}
-        <div className="hero-shade" />
-        <div className="hero-copy">
+      {/* Hero and stats share the first screen, so the stats are always in view on arrival. */}
+      <div className="hero-fold">
+        <HeroCarousel slides={heroSlides}>
           <h1>{site.hero.title}</h1>
           <p className="hero-sub">{site.hero.subtitle}</p>
           <Link href="/portfolio" className="btn-outline">View portfolio</Link>
-        </div>
-      </section>
+        </HeroCarousel>
 
-      <section className="stats" aria-label="Firm highlights">
-        <div className="wrap stats-grid">
-          {stats.map((s) => (
-            <div key={s.label} className="stat">
-              <span className="stat-n"><CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} /></span>
-              <span className="stat-l">{s.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section className="stats" aria-label="Firm highlights">
+          <div className="wrap stats-grid">
+            {stats.map((s) => (
+              <div key={s.label} className="stat">
+                <span className="stat-n"><CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} /></span>
+                <span className="stat-l">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
 
       <section className="wrap home-funds">
         <div className="row-head">

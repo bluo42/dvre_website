@@ -18,10 +18,9 @@ export const site = {
   hero: {
     title: 'Uncovering deep value in real estate',
     subtitle: 'Value-add and opportunistic real estate investment across the San Gabriel Valley.',
-    // Drop an MP4 at /public/video/hero.mp4 (see README). The poster shows until it loads.
-    video: '/video/hero.mp4',
-    poster: img('/images/0613468c-RemoteMediaFile_6553624_0_2022_03_12_10_14_42.jpg'),
   },
+  // Image shown when a link to the site is shared (Slack, iMessage, LinkedIn…).
+  shareImage: img('/images/b83d6a97-021A5986_edited.jpg'),
   about:
     'DVRE Partners is a full-cycle real estate investment and development firm pursuing value-add opportunities across residential and retail real estate in the San Gabriel Valley.',
 };
@@ -61,9 +60,10 @@ export type Fund = {
   projectsHeading: string;
   comingSoon?: boolean;
   photoRendering?: boolean; // the fund photo is a rendering
+  hidden?: boolean; // kept in the data but left off the site
 };
 
-export const funds: Fund[] = [
+const allFunds: Fund[] = [
   {
     slug: 'fund-i',
     name: 'DVRE Fund I',
@@ -78,6 +78,8 @@ export const funds: Fund[] = [
       ['Strategy', 'Value-add ADU & infill'],
       ['Market', 'Greater Los Angeles'],
       ['Projects', '4'],
+      ['Total units', '20'],
+      ['New homes', '5'],
       ['Status', 'All completed'],
     ],
     dateline: 'LOS ANGELES, CA',
@@ -98,8 +100,8 @@ export const funds: Fund[] = [
       ['Strategy', 'Value-add infill'],
       ['Market', 'Pasadena, CA'],
       ['Projects', '3'],
+      ['Total units', '22'],
       ['New homes', '12'],
-      ['Status', '1 completed · 2 in progress'],
     ],
     dateline: 'PASADENA, CA',
     photo: photos.pasadena,
@@ -119,8 +121,7 @@ export const funds: Fund[] = [
       ['Strategy', 'Ground-up build-to-rent'],
       ['Market', 'Altadena, CA'],
       ['Projects', '4'],
-      ['New homes', '12+'],
-      ['Status', 'Design & plan check'],
+      ['New homes', '16'],
     ],
     dateline: 'ALTADENA, CA',
     photo: img('/images/glenrose-rendering-front.jpg'),
@@ -141,8 +142,11 @@ export const funds: Fund[] = [
     photo: photos.retail,
     projectsHeading: 'Projects',
     comingSoon: true,
+    hidden: true, // DVRE Retail is off the site for now; delete this line to bring it back
   },
 ];
+
+export const funds = allFunds.filter((f) => !f.hidden);
 
 export type Project = {
   slug: string;
@@ -267,6 +271,17 @@ export const projects: Project[] = [
   },
 ];
 
+export const heroSlides = [
+  { slug: 'virginia', photo: 1 },
+  { slug: 'howard-3', photo: 0 },
+  { slug: 'oakland-5', photo: 2 },
+  { slug: 'almansor-11', photo: 0 },
+  { slug: 'madison-8', photo: 1 },
+].map(({ slug, photo }) => {
+  const p = projects.find((x) => x.slug === slug)!;
+  return { slug, name: p.name, src: p.photos[photo] };
+});
+
 export const team = [
   {
     name: 'Brian Chan',
@@ -288,8 +303,8 @@ export const team = [
   },
 ];
 
-// About page "Who we are" and "Our philosophy". Written to cover both the
-// residential funds and DVRE Retail.
+// About page "Who we are" and "Our philosophy". Written to cover both
+// residential and retail.
 export const whoWeAre = {
   title: 'We find value others overlook.',
   text: [
@@ -305,7 +320,7 @@ export const journey = [
   { year: '2023', text: 'Completed our first development' },
   { year: '2025', text: 'Delivered Fund I and started the Pasadena Fund' },
   { year: '2026', text: 'Started the Altadena Fund and completed our first Pasadena Fund project' },
-  { year: 'Next', text: 'Expanding into neighborhood retail with DVRE Retail', upcoming: true },
+  { year: 'Next', text: 'Expanding into neighborhood retail', upcoming: true },
 ];
 
 export const fundBySlug = (slug: string) => funds.find((f) => f.slug === slug);

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.dvrepartners.com'),
   title: { default: 'DVRE Partners — Value-add real estate investment', template: '%s — DVRE Partners' },
   description: site.about,
-  openGraph: { title: 'DVRE Partners', description: site.about, images: [site.hero.poster] },
+  openGraph: { title: 'DVRE Partners', description: site.about, images: [site.shareImage] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
